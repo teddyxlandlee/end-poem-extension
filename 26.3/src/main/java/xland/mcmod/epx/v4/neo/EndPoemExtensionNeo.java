@@ -7,7 +7,6 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import org.jetbrains.annotations.ApiStatus;
 import xland.mcmod.epx.v4.impl.ClientEnvironmentImpl;
 import xland.mcmod.epx.v4.impl.PoemCreditsImpl;
 import xland.mcmod.epx.v4.util.PoemCredits;
@@ -39,19 +38,15 @@ public class EndPoemExtensionNeo {
         }
 
         bus.addListener(eventClass, event -> {
-            AddListener addListener = MethodHandleProxies.asInterfaceInstance(
-                    AddListener.class, handleAddListener.bindTo(event)
+            MethodHandle bound = MethodHandles.insertArguments(
+                    handleAddListener, 0,
+                    event, ClientEnvironmentImpl.toVanillaId(PoemCredits.KEY), new PoemCreditsImpl()
             );
-            addListener.addListener(ClientEnvironmentImpl.toVanillaId(PoemCredits.KEY), new PoemCreditsImpl());
+
+            Runnable runnable = MethodHandleProxies.asInterfaceInstance(Runnable.class, bound);
+            runnable.run();
         });
 
         DisplayInfoFactory.tryApplyDisplayInfo(container);
-    }
-
-    @FunctionalInterface
-    @ApiStatus.Internal
-    @ApiStatus.NonExtendable
-    public interface AddListener {
-        void addListener(Identifier id, PreparableReloadListener listener);
     }
 }

@@ -16,8 +16,8 @@ public record NamespacedKey(
     private static final Pattern PATTERN_PATH = Pattern.compile(REGEX_PATH);
 
     public NamespacedKey {
-        Preconditions.checkArgument(PATTERN_NAMESPACE.matcher(namespace).matches(), "Illegal namespace");
-        Preconditions.checkArgument(PATTERN_PATH.matcher(path).matches(), "Illegal path");
+        Preconditions.checkArgument(PATTERN_NAMESPACE.matcher(namespace).matches(), "Illegal namespace: %s", namespace);
+        Preconditions.checkArgument(PATTERN_PATH.matcher(path).matches(), "Illegal path: %s", path);
     }
 
     @Override

@@ -6,7 +6,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 
 @ApiStatus.Experimental
-public record Text(String literal, @Nullable TextFormatting formatting) {
+public record Text(String literal, @Nullable TextFormatting formatting) implements java.io.Serializable {
     public static Text of(String literal) {
         return new Text(literal, null);
     }
@@ -14,4 +14,7 @@ public record Text(String literal, @Nullable TextFormatting formatting) {
     public static Text of(String literal, TextFormatting formatting) {
         return new Text(literal, Objects.requireNonNull(formatting));
     }
+
+    @java.io.Serial
+    private static final long serialVersionUID = 1L;
 }
