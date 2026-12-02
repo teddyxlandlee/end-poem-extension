@@ -13,9 +13,29 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * Base class for locators that read an <em>index</em> resource, which lists the files to
+ * load.
+ * <p>
+ * The index is a JSON array. An element is either a resource path as a string, or an
+ * object with the properties {@code is_i18n}, {@code path} and {@code default_suffix}.
+ * An i18n entry first tries the current language and falls back to {@code en_us}. The
+ * index resource itself is never replaced: every pack that provides it contributes its
+ * entries.
+ *
+ * @see AlternativeCreditsLocator
+ * @see IndexedPoemLikeLocator
+ */
 public abstract class IndexedLocator implements Locator {
     private static final Logger LOGGER = LogUtils.getLogger();
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Every index resource is read and the listed entries are resolved in index order.
+     * Entries that cannot be resolved abort the rest of the same index resource, but the
+     * resources resolved so far are kept.
+     */
     @Override
     public List<ClientResource> locate(ClientResourceManager manager) {
         final NamespacedKey indexPath = this.getIndexPath();
@@ -70,11 +90,20 @@ public abstract class IndexedLocator implements Locator {
         return resources;
     }
 
+    /** Returns the key of the index resource. */
     protected abstract NamespacedKey getIndexPath();
+
+    /** Returns the suffix used when an index entry omits {@code default_suffix}. */
     protected String getDefaultSuffix() {
         return "txt";
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Indexed locators use the reader that matches the format of the listed resources; see
+     * the subclasses.
+     */
     @Override
     public abstract CreditsElementReader openReader(EndTextAcceptor acceptor);
 

@@ -8,6 +8,12 @@ import xland.mcmod.epx.v4.support.ClientResource;
 import xland.mcmod.epx.v4.support.ClientResourceManager;
 import xland.mcmod.epx.v4.util.NamespacedKey;
 
+/**
+ * Locates Mojang's {@code texts/credits.json}.
+ * <p>
+ * Only the topmost resource that is not skipped is used; see
+ * {@link Locators#firstUnskippedOrLast(java.util.List, Object)}.
+ */
 public class MojangCreditsLocator implements Locator {
     private static final NamespacedKey MOJANG_CREDITS = NamespacedKey.ofMinecraft("texts/credits.json");
 

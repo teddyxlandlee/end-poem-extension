@@ -10,6 +10,16 @@ import xland.mcmod.epx.v4.support.ClientEnvironment;
 import xland.mcmod.epx.v4.support.ClientResource;
 import xland.mcmod.epx.v4.util.NamespacedKey;
 
+/**
+ * Entry point that redirects vanilla credits loading to the resources provided by End Poem
+ * Extension.
+ * <p>
+ * Platform modules call {@link #tryRedirect(String, EndTextAcceptor)} from their
+ * {@code WinScreen} mixin. This class only decides <em>which</em> locators apply to a
+ * vanilla resource id; the locators themselves resolve and read the resources.
+ *
+ * @see Locator
+ */
 public final class Locators {
     private Locators() {}
 
@@ -25,7 +35,20 @@ public final class Locators {
     private static final String ID_CREDITS = "texts/credits.json";
     private static final String ID_POST_CREDITS = "texts/postcredits.txt";
 
-    /* @return true if to redirect, false otherwise */
+    /**
+     * Redirects the vanilla resource {@code id} to the resources located by the locators
+     * registered for it.
+     * <p>
+     * The recognised ids are {@code texts/end.txt}, {@code texts/credits.json} and
+     * {@code texts/postcredits.txt}; every other id is left to vanilla. For a recognised
+     * id, the matching locators are visited in order and append their text to
+     * {@code acceptor}.
+     *
+     * @param id       the path of the resource vanilla is about to read
+     * @param acceptor the sink that receives the text
+     * @return {@code true} if {@code id} is handled and vanilla must not read its own
+     *         resource, {@code false} otherwise
+     */
     public static boolean tryRedirect(String id, EndTextAcceptor acceptor) {
         ClientEnvironment env = ClientEnvironment.getInstance();
         final var resourceManager = env.getResourceManager();
@@ -74,6 +97,21 @@ public final class Locators {
         }
     }
 
+    /**
+     * Returns the first resource that is not marked as skipped, scanning {@code resources}
+     * backwards.
+     * <p>
+     * A resource pack marks its resource as skipped to make End Poem Extension ignore that
+     * overwrite and read a lower-priority one instead; see
+     * {@link ClientResource#isShouldSkip()}. If every resource is skipped, the last one
+     * scanned is returned with a warning, because an empty result would break the
+     * "vanilla fallback" contract.
+     *
+     * @param resources the resource stack to scan
+     * @param key       the resource key, used for logging
+     * @return the selected resource
+     * @throws FileNotFoundException if {@code resources} is empty
+     */
     static ClientResource firstUnskippedOrLast(List<? extends ClientResource> resources, Object key) throws FileNotFoundException {
         ClientResource lastResource = null;
 

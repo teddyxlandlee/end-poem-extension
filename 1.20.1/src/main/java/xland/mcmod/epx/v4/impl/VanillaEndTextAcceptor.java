@@ -17,13 +17,19 @@ import java.util.List;
  * Vanilla implementation of {@link EndTextAcceptor}: turns the platform-agnostic
  * {@link Text} lines into {@link FormattedCharSequence}s and appends them to the
  * {@code WinScreen} line list, remembering which lines are centered.
+ * <p>
+ * Narration was added in Minecraft 1.21.6-alpha.25.20.a, so this version only fills the
+ * line list and ignores the {@code narrated} argument.
  */
 @NotNullByDefault
 public final class VanillaEndTextAcceptor implements EndTextAcceptor {
     private final List<? super FormattedCharSequence> lines;
     private final IntCollection centeredLines;
-    // Narration wasn't available until MC 1.21.6-alpha.25.20.a
 
+    /**
+     * @param lines         the screen's line list
+     * @param centeredLines the indices in {@code lines} that should be centered
+     */
     public VanillaEndTextAcceptor(List<? super FormattedCharSequence> lines, IntCollection centeredLines) {
         this.lines = lines;
         this.centeredLines = centeredLines;
@@ -34,11 +40,21 @@ public final class VanillaEndTextAcceptor implements EndTextAcceptor {
         lines.add(FormattedCharSequence.EMPTY);
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Narration is unavailable on this Minecraft version, so {@code narrated} is ignored.
+     */
     @Override
     public void addText(String text, boolean narrated) {
         lines.addAll(Minecraft.getInstance().font.split(Component.literal(text), MAX_WIDTH));
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Narration is unavailable on this Minecraft version, so {@code narrated} is ignored.
+     */
     @Override
     public void addLine(Text text, boolean centered, boolean narrated) {
         if (centered) centeredLines.add(lines.size());

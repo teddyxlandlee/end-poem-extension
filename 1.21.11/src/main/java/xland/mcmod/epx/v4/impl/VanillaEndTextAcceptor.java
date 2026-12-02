@@ -15,8 +15,9 @@ import java.util.List;
 
 /**
  * Vanilla implementation of {@link EndTextAcceptor}: turns the platform-agnostic
- * {@link Text} lines into {@link FormattedCharSequence}s and appends them to the
- * {@code WinScreen} line list, remembering which lines are centered.
+ * {@link Text} lines into {@link FormattedCharSequence}s and {@link Component}s, and
+ * appends them to the {@code WinScreen} line and narration lists, remembering which lines
+ * are centered.
  */
 @NotNullByDefault
 public final class VanillaEndTextAcceptor implements EndTextAcceptor {
@@ -24,6 +25,11 @@ public final class VanillaEndTextAcceptor implements EndTextAcceptor {
     private final IntCollection centeredLines;
     private final List<? super Component> narrations;
 
+    /**
+     * @param lines         the screen's line list
+     * @param centeredLines the indices in {@code lines} that should be centered
+     * @param narrations    the screen's narration (accessibility) list
+     */
     public VanillaEndTextAcceptor(List<? super FormattedCharSequence> lines, IntCollection centeredLines, List<? super Component> narrations) {
         this.lines = lines;
         this.centeredLines = centeredLines;
@@ -35,6 +41,12 @@ public final class VanillaEndTextAcceptor implements EndTextAcceptor {
         lines.add(FormattedCharSequence.EMPTY);
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Narration receives a single component containing the formatting-stripped input,
+     * regardless of how many visual lines the text is split into.
+     */
     @Override
     public void addText(String text, boolean narrated) {
         lines.addAll(Minecraft.getInstance().font.split(Component.literal(text), MAX_WIDTH));

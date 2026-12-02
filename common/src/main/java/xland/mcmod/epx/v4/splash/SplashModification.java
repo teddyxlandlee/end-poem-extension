@@ -16,6 +16,16 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
+/**
+ * Set of additions and removals applied to the vanilla splash text list.
+ * <p>
+ * Instances are read from {@code assets/minecraft/texts/splash_modify.json} across all
+ * resource packs. Removals win over additions: a splash that appears in both collections
+ * is removed.
+ *
+ * @param adds    the splashes to add
+ * @param removes the splashes to remove
+ */
 @NotNullByDefault
 public record SplashModification(
         Collection<String> adds,
@@ -60,6 +70,15 @@ public record SplashModification(
         return modification;
     }
 
+    /**
+     * Applies the configured modifications to {@code stream}.
+     * <p>
+     * The returned stream yields the original splashes, plus {@link #adds()}, minus
+     * {@link #removes()}.
+     *
+     * @param stream the vanilla splash stream
+     * @return the modified stream
+     */
     public static Stream<String> modify(Stream<String> stream) {
         SplashModification modification = readModifications();
 
@@ -68,6 +87,13 @@ public record SplashModification(
         return stream;
     }
 
+    /**
+     * Applies the configured modifications to {@code list} and returns a new list.
+     *
+     * @param list the vanilla splash list
+     * @return a new, modified list
+     * @deprecated Use {@link #modify(Stream)} instead.
+     */
     @Deprecated(since = "Minecraft 1.21.11")
     public static List<String> modify(List<String> list) {
         list = new ArrayList<>(list);

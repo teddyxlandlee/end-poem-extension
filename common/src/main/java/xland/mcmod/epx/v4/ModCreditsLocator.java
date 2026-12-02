@@ -8,6 +8,12 @@ import xland.mcmod.epx.v4.support.ClientResource;
 import xland.mcmod.epx.v4.support.ClientResourceManager;
 import xland.mcmod.epx.v4.util.NamespacedKey;
 
+/**
+ * Locates {@code texts/mod_credits.json} in every namespace.
+ * <p>
+ * Each namespace contributes its own file, so the credits of several mods and resource
+ * packs are concatenated.
+ */
 public class ModCreditsLocator implements Locator {
     @Override
     public List<ClientResource> locate(ClientResourceManager manager) {

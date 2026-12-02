@@ -1,5 +1,10 @@
 package xland.mcmod.epx.v4.support;
 
+/**
+ * Legacy formatting codes, each consisting of {@code §} and the code character.
+ *
+ * @see Text#formatting()
+ */
 public enum TextFormatting {
     BLACK('0'),
     DARK_BLUE('1'),
@@ -30,6 +35,9 @@ public enum TextFormatting {
         toString = "§" + c;
     }
 
+    /**
+     * Returns the two-character legacy code, for example {@code §c}.
+     */
     @Override
     public String toString() {
         return toString;

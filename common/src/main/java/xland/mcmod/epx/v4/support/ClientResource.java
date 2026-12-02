@@ -14,7 +14,7 @@ public interface ClientResource {
      * <p>A skippable resource is those whose {@code .mcmeta} file contains
      * an item: <pre>{@code
      * "end-poem-extension:skip": {}
-     * }</pre></p>
+     * }</pre>
      * <p>They are skippable by {@code credits.json} and <b>vanilla-path</b>{@code end.txt}
      * locators. The locators will instead try to read the resource in the lower-priority
      * resource pack.</p>

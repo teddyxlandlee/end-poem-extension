@@ -2,6 +2,10 @@ package xland.mcmod.epx.v4;
 
 import xland.mcmod.epx.v4.util.NamespacedKey;
 
+/**
+ * Locates the localized post-credits text, falling back to vanilla
+ * {@code texts/postcredits.txt}.
+ */
 public class VanillaPostCreditsLocator extends VanillaTextLocator {
     private static final NamespacedKey POST_CREDITS = NamespacedKey.ofMinecraft("texts/postcredits.txt");
 

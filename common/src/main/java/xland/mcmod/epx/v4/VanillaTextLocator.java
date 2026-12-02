@@ -11,6 +11,16 @@ import xland.mcmod.epx.v4.support.ClientResource;
 import xland.mcmod.epx.v4.support.ClientResourceManager;
 import xland.mcmod.epx.v4.util.NamespacedKey;
 
+/**
+ * Base class for locators that prefer a language-specific alternative path over a vanilla
+ * one.
+ * <p>
+ * {@link #locate(ClientResourceManager)} probes the alternative path for the current
+ * language first, and only consults the vanilla path when the alternative is absent.
+ *
+ * @see PoemLocator
+ * @see VanillaPostCreditsLocator
+ */
 public abstract class VanillaTextLocator implements Locator {
     private final NamespacedKey vanillaPath;
     private final boolean isVanillaResourceSkippable;
@@ -28,10 +38,23 @@ public abstract class VanillaTextLocator implements Locator {
         this.isVanillaResourceSkippable = isVanillaResourceSkippable;
     }
 
+    /**
+     * Creates a locator whose vanilla resource is never skipped.
+     *
+     * @param vanillaPath path in the vanilla resource pack
+     */
     protected VanillaTextLocator(NamespacedKey vanillaPath) {
         this(vanillaPath, false);
     }
 
+    /**
+     * {@inheritDoc}
+     * <p>
+     * The alternative path for the current language takes precedence; the vanilla path is
+     * only read when the alternative is absent. When the vanilla resource is skippable,
+     * {@link ClientResource#isShouldSkip()} is honoured; see
+     * {@link Locators#firstUnskippedOrLast(java.util.List, Object)}.
+     */
     @Override
     public List<ClientResource> locate(ClientResourceManager manager) {
         final String langCode = ClientEnvironment.getInstance().getCurrentLanguage();
@@ -55,6 +78,12 @@ public abstract class VanillaTextLocator implements Locator {
         }
     }
 
+    /**
+     * Returns the alternative path for the given language.
+     *
+     * @param langCode the current language code, such as {@code en_us}
+     * @return the language-specific alternative resource path
+     */
     protected abstract NamespacedKey getAlternativePath(String langCode);
 
     @Override
