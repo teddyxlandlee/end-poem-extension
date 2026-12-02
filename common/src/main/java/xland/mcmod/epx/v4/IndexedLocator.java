@@ -76,7 +76,7 @@ public abstract class IndexedLocator implements Locator {
     }
 
     @Override
-    public abstract CreditsElementReader openReader(EndTextAcceptor<?> acceptor);
+    public abstract CreditsElementReader openReader(EndTextAcceptor acceptor);
 
     private static String normalizeDirPath(String path) {
         return path.endsWith("/") ? path : path.concat("/");

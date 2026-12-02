@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.io.Reader;
 
 public abstract class CreditsElementReader {
-    protected final EndTextAcceptor<?> acceptor;
+    protected final EndTextAcceptor acceptor;
 
-    protected CreditsElementReader(EndTextAcceptor<?> acceptor) {
+    protected CreditsElementReader(EndTextAcceptor acceptor) {
         this.acceptor = acceptor;
     }
 

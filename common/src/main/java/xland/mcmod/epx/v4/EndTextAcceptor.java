@@ -1,41 +1,32 @@
 package xland.mcmod.epx.v4;
 
-import it.unimi.dsi.fastutil.ints.IntCollection;
-import java.util.List;
-import java.util.function.IntConsumer;
-
 import xland.mcmod.epx.v4.support.Text;
-import xland.mcmod.epx.v4.support.TextFormatter;
 
-@SuppressWarnings("ClassCanBeRecord")
-public class EndTextAcceptor<F> {
-    protected static final int MAX_WIDTH = 274;
-    private final List<? super F> textVisitor;
-    private final IntConsumer centeredLineVisitor;
-    private final TextFormatter<F> textFormatter;
+/**
+ * Consumer of the platform-agnostic text lines produced by the readers.
+ * <p>
+ * This interface is the boundary between {@code common} and the platform modules.
+ * Common only knows the abstract {@link Text}; the platform implements this interface
+ * and turns each line into its own formatted text type (e.g. {@code FormattedCharSequence}).
+ * <p>
+ * Inverting the dependency this way removes the need for common to name the platform
+ * text type at all, so no generic type parameter (and no unchecked cast) is required.
+ */
+public interface EndTextAcceptor {
+    /** Maximum width, in pixels, of a wrapped line. */
+    int MAX_WIDTH = 274;
 
-    public EndTextAcceptor(List<? super F> textVisitor, IntConsumer centeredLineVisitor, TextFormatter<F> textFormatter) {
-        this.textVisitor = textVisitor;
-        this.centeredLineVisitor = centeredLineVisitor;
-        this.textFormatter = textFormatter;
-    }
-    
-    public static <F> EndTextAcceptor<F> createVanilla(List<F> texts, IntCollection centeredLines, TextFormatter<F> textFormatter) {
-        return new EndTextAcceptor<>(texts, centeredLines::add, textFormatter);
-    }
+    /** Appends an empty line. */
+    void addEmptyLine();
 
-    public void addEmptyLine() {
-        this.textVisitor.add(textFormatter.formattedOf());
-    }
+    /** Appends {@code text}, wrapping it to {@link #MAX_WIDTH} if it is too long. */
+    void addText(String text);
 
-    public void addText(String text) {
-        this.textVisitor.addAll(textFormatter.splitFormattedOf(Text.of(text), MAX_WIDTH));
-    }
-
-    public void addLine(Text text, boolean centered) {
-        if (centered) {
-            this.centeredLineVisitor.accept(this.textVisitor.size());
-        }
-        this.textVisitor.add(textFormatter.formattedOf(text));
-    }
+    /**
+     * Appends exactly one line.
+     *
+     * @param text     the line's contents
+     * @param centered whether this line should be centered
+     */
+    void addLine(Text text, boolean centered);
 }

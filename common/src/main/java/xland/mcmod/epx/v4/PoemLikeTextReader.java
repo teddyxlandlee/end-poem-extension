@@ -15,7 +15,7 @@ public class PoemLikeTextReader extends CreditsElementReader {
     private static final String OBF_TEXT_PREFIX = "" + TextFormatting.WHITE + TextFormatting.OBFUSCATED;
     private final String username = ClientEnvironment.getInstance().getUsername();
 
-    protected PoemLikeTextReader(EndTextAcceptor<?> acceptor) {
+    protected PoemLikeTextReader(EndTextAcceptor acceptor) {
         super(acceptor);
     }
 

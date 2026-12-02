@@ -58,7 +58,7 @@ public abstract class VanillaTextLocator implements Locator {
     protected abstract NamespacedKey getAlternativePath(String langCode);
 
     @Override
-    public CreditsElementReader openReader(EndTextAcceptor<?> acceptor) {
+    public CreditsElementReader openReader(EndTextAcceptor acceptor) {
         return new PoemLikeTextReader(acceptor);
     }
 }

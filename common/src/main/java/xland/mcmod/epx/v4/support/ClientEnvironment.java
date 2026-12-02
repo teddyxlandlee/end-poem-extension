@@ -18,8 +18,6 @@ public interface ClientEnvironment {
 
     ClientResourceManager getResourceManager();
 
-    <F> TextFormatter<F> getTextFormatter();
-
     String getUsername();
     String getCurrentLanguage();
 }

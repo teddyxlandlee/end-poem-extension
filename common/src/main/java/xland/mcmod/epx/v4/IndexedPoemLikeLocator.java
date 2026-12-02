@@ -15,7 +15,7 @@ public class IndexedPoemLikeLocator extends IndexedLocator {
     }
 
     @Override
-    public CreditsElementReader openReader(EndTextAcceptor<?> acceptor) {
+    public CreditsElementReader openReader(EndTextAcceptor acceptor) {
         return new PoemLikeTextReader(acceptor);
     }
 }

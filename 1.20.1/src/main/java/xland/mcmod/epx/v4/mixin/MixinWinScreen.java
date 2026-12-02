@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xland.mcmod.epx.v4.Locators;
+import xland.mcmod.epx.v4.impl.VanillaEndTextAcceptor;
 
 import java.util.List;
 
@@ -23,7 +24,7 @@ public abstract class MixinWinScreen {
 
     @Inject(at = @At("HEAD"), cancellable = true, method = "wrapCreditsIO")
     private void redirect(String string, @Coerce Object creditsReader, CallbackInfo ci) {
-        if (Locators.tryRedirect(/*id=*/string, epx$lines(), this.epx$centeredLines())) {
+        if (Locators.tryRedirect(/*id=*/string, new VanillaEndTextAcceptor(epx$lines(), this.epx$centeredLines()))) {
             ci.cancel();
         }
     }

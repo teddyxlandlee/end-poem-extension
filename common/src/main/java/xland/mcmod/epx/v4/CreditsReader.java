@@ -12,7 +12,7 @@ public class CreditsReader extends CreditsElementReader {
     private final Text separatorLine = Text.of("============", TextFormatting.WHITE);
     private static final String CENTERED_LINE_PREFIX = "\040".repeat(11);   // 11 spaces
 
-    protected CreditsReader(EndTextAcceptor<?> acceptor) {
+    protected CreditsReader(EndTextAcceptor acceptor) {
         super(acceptor);
     }
 

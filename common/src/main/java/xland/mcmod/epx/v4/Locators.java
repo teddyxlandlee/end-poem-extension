@@ -1,7 +1,6 @@
 package xland.mcmod.epx.v4;
 
 import com.mojang.logging.LogUtils;
-import it.unimi.dsi.fastutil.ints.IntCollection;
 import org.slf4j.Logger;
 
 import java.io.FileNotFoundException;
@@ -27,9 +26,8 @@ public final class Locators {
     private static final String ID_POST_CREDITS = "texts/postcredits.txt";
 
     /* @return true if to redirect, false otherwise */
-    public static <F> boolean tryRedirect(String id, List<F> texts, IntCollection centeredLines) {
+    public static boolean tryRedirect(String id, EndTextAcceptor acceptor) {
         ClientEnvironment env = ClientEnvironment.getInstance();
-        final EndTextAcceptor<F> acceptor = EndTextAcceptor.createVanilla(texts, centeredLines, env.getTextFormatter());
         final var resourceManager = env.getResourceManager();
         Locator locator;
 
