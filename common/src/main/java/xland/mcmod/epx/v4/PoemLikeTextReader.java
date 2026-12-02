@@ -20,6 +20,7 @@ public class PoemLikeTextReader extends CreditsElementReader {
     }
 
     private static final long RANDOM_SEED = 0x7bf7d3L;
+    private static volatile boolean isFallbackRandomLogged;
 
     @Override
     protected void read(Reader reader) throws IOException {
@@ -29,10 +30,13 @@ public class PoemLikeTextReader extends CreditsElementReader {
             random = RandomGeneratorFactory.of("Xoroshiro128PlusPlus").create(RANDOM_SEED);
         } catch (Throwable e) {
             random = new Random(RANDOM_SEED);
-            Locators.LOGGER.warn(
-                    "Xoroshiro128PlusPlus RandomGeneratorFactory is unsupported on this JVM. Fallback to legacy ({}). Random behavior may change.",
-                    random, e
-            );
+            if (!isFallbackRandomLogged) {
+                Locators.LOGGER.warn(
+                        "Xoroshiro128PlusPlus RandomGeneratorFactory is unsupported on this JVM. Fallback to legacy ({}). Random behavior may change.",
+                        random, e
+                );
+                isFallbackRandomLogged = true;
+            }
         }
 
         String s;

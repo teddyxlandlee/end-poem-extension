@@ -13,7 +13,7 @@ allprojects {
     version = rootProject.ext["mod_version"]!!
     group = rootProject.ext["maven_group"]!!
 
-    apply(plugin="java")
+    pluginManager.apply("java")
 
     base {
         archivesName = rootProject.ext["archives_base_name"].toString()
