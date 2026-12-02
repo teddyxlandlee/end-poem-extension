@@ -20,7 +20,11 @@ public interface EndTextAcceptor {
     void addEmptyLine();
 
     /** Appends {@code text}, wrapping it to {@link #MAX_WIDTH} if it is too long. */
-    void addText(String text);
+    void addText(String text, boolean narrated);
+
+    default void addText(String text) {
+        this.addText(text, true);
+    }
 
     /**
      * Appends exactly one line.
@@ -28,5 +32,10 @@ public interface EndTextAcceptor {
      * @param text     the line's contents
      * @param centered whether this line should be centered
      */
-    void addLine(Text text, boolean centered);
+    void addLine(Text text, boolean centered, boolean narrated);
+
+    @SuppressWarnings("unused")
+    default void addLine(Text text, boolean centered) {
+        this.addLine(text, centered, true);
+    }
 }

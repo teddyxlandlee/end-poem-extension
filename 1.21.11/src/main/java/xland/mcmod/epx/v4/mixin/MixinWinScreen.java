@@ -2,6 +2,7 @@ package xland.mcmod.epx.v4.mixin;
 
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.client.gui.screens.WinScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,9 +24,14 @@ public abstract class MixinWinScreen {
     @Accessor("centeredLines")
     abstract IntSet epx$centeredLines();
 
+    @Accessor("narratorComponents")
+    abstract List<Component> epx$narrations();
+
     @Inject(at = @At("HEAD"), cancellable = true, method = "wrapCreditsIO")
     private void redirect(Identifier identifier, @Coerce Object creditsReader, CallbackInfo ci) {
-        if (Locators.tryRedirect(/*id=*/identifier.getPath(), new VanillaEndTextAcceptor(epx$lines(), this.epx$centeredLines()))) {
+        if (Locators.tryRedirect(/*id=*/identifier.getPath(), new VanillaEndTextAcceptor(
+                this.epx$lines(), this.epx$centeredLines(), this.epx$narrations()
+        ))) {
             ci.cancel();
         }
     }

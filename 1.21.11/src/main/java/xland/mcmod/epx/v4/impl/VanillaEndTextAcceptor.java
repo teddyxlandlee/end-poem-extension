@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.ints.IntCollection;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
@@ -21,12 +20,14 @@ import java.util.List;
  */
 @NotNullByDefault
 public final class VanillaEndTextAcceptor implements EndTextAcceptor {
-    private final List<FormattedCharSequence> lines;
+    private final List<? super FormattedCharSequence> lines;
     private final IntCollection centeredLines;
+    private final List<? super Component> narrations;
 
-    public VanillaEndTextAcceptor(List<FormattedCharSequence> lines, IntCollection centeredLines) {
+    public VanillaEndTextAcceptor(List<? super FormattedCharSequence> lines, IntCollection centeredLines, List<? super Component> narrations) {
         this.lines = lines;
         this.centeredLines = centeredLines;
+        this.narrations = narrations;
     }
 
     @Override
@@ -35,21 +36,28 @@ public final class VanillaEndTextAcceptor implements EndTextAcceptor {
     }
 
     @Override
-    public void addText(String text) {
+    public void addText(String text, boolean narrated) {
         lines.addAll(Minecraft.getInstance().font.split(Component.literal(text), MAX_WIDTH));
+        if (narrated) narrations.add(stripFormatting(text));
     }
 
     @Override
-    public void addLine(Text text, boolean centered) {
+    public void addLine(Text text, boolean centered, boolean narrated) {
+        final Component line = newComponentFromText(text);
         if (centered) centeredLines.add(lines.size());
-        lines.add(newComponentFromText(text).getVisualOrderText());
+        lines.add(line.getVisualOrderText());
+        if (narrated) narrations.add(line);
     }
 
-    private static MutableComponent newComponentFromText(Text text) {
+    private static Component newComponentFromText(Text text) {
         var component = Component.literal(text.literal());
         @Nullable TextFormatting formatting = text.formatting();
         if (formatting != null) component.withStyle(vanillaChatFormatting(formatting));
         return component;
+    }
+
+    private static Component stripFormatting(String plaintext) {
+        return Component.literal(ChatFormatting.stripFormatting(plaintext));
     }
 
     private static ChatFormatting vanillaChatFormatting(TextFormatting textFormatting) {

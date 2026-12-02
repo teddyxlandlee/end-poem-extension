@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.ints.IntCollection;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
@@ -21,10 +20,11 @@ import java.util.List;
  */
 @NotNullByDefault
 public final class VanillaEndTextAcceptor implements EndTextAcceptor {
-    private final List<FormattedCharSequence> lines;
+    private final List<? super FormattedCharSequence> lines;
     private final IntCollection centeredLines;
+    // Narration wasn't available until MC 1.21.6-alpha.25.20.a
 
-    public VanillaEndTextAcceptor(List<FormattedCharSequence> lines, IntCollection centeredLines) {
+    public VanillaEndTextAcceptor(List<? super FormattedCharSequence> lines, IntCollection centeredLines) {
         this.lines = lines;
         this.centeredLines = centeredLines;
     }
@@ -35,17 +35,17 @@ public final class VanillaEndTextAcceptor implements EndTextAcceptor {
     }
 
     @Override
-    public void addText(String text) {
+    public void addText(String text, boolean narrated) {
         lines.addAll(Minecraft.getInstance().font.split(Component.literal(text), MAX_WIDTH));
     }
 
     @Override
-    public void addLine(Text text, boolean centered) {
+    public void addLine(Text text, boolean centered, boolean narrated) {
         if (centered) centeredLines.add(lines.size());
         lines.add(newComponentFromText(text).getVisualOrderText());
     }
 
-    private static MutableComponent newComponentFromText(Text text) {
+    private static Component newComponentFromText(Text text) {
         var component = Component.literal(text.literal());
         @Nullable TextFormatting formatting = text.formatting();
         if (formatting != null) component.withStyle(vanillaChatFormatting(formatting));

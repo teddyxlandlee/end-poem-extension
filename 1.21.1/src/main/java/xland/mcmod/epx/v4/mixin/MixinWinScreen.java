@@ -25,7 +25,7 @@ public abstract class MixinWinScreen {
 
     @Inject(at = @At("HEAD"), cancellable = true, method = "wrapCreditsIO")
     private void redirect(ResourceLocation resourceLocation, @Coerce Object creditsReader, CallbackInfo ci) {
-        if (Locators.tryRedirect(/*id=*/resourceLocation.getPath(), new VanillaEndTextAcceptor(epx$lines(), this.epx$centeredLines()))) {
+        if (Locators.tryRedirect(/*id=*/resourceLocation.getPath(), new VanillaEndTextAcceptor(this.epx$lines(), this.epx$centeredLines()))) {
             ci.cancel();
         }
     }
